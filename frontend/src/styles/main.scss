@@ -1,0 +1,327 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  background: #0a0e27;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  min-height: 100vh;
+  padding: 60px 20px;
+  color: #ffffff;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+
+  h1 {
+    color: #ffffff;
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+}
+
+.add-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 40px;
+
+  &__input {
+    flex: 1;
+    padding: 16px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #00d4ff;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.1);
+    }
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+  }
+
+  &__button {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 12px;
+    background: #DFFC8F;
+    color: black;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    white-space: nowrap;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(0, 212, 255, 0.4);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      background: #DDFD8E;
+      color: black;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+  }
+}
+
+.shopping-list {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1.1rem;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &--bought {
+    .shopping-item__name {
+      text-decoration: line-through;
+      color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  &--deleting {
+    .shopping-item__name,
+    .shopping-item__checkbox {
+      animation: flyToTrash 0.5s ease-in forwards;
+    }
+  }
+
+
+  &__checkbox {
+    width: 24px;
+    height: 24px;
+    margin-right: 18px;
+    cursor: pointer;
+    accent-color: #00d4ff;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    flex: 1;
+    font-size: 1.05rem;
+    color: #ffffff;
+    transition: all 0.2s ease;
+    line-height: 1.5;
+  }
+
+  &__delete {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 59, 48, 0.1);
+    color: #ff3b30;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    position: relative;
+
+    &:hover {
+      background: rgba(255, 59, 48, 0.2);
+      transform: scale(1.1);
+    }
+
+    &--active {
+      .trash-lid {
+        animation: openLid 0.3s ease forwards;
+      }
+
+      .trash-can {
+        animation: shakeCan 0.3s ease;
+      }
+    }
+  }
+}
+
+.trash-icon {
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+
+// Animationen
+@keyframes openLid {
+  0% {
+    transform-origin: left center;
+    transform: rotate(0deg);
+  }
+  100% {
+    transform-origin: left center;
+    transform: rotate(-20deg) translateY(-1px);
+  }
+}
+
+@keyframes shakeCan {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-1px);
+  }
+  75% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes flyToTrash {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(250px, 15px) scale(0.1);
+  }
+}
+
+
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.2rem;
+}
+
+.error {
+  text-align: center;
+  padding: 20px 24px;
+  background: rgba(255, 59, 48, 0.1);
+  border: 1px solid rgba(255, 59, 48, 0.2);
+  color: #ff3b30;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+}
+// Responsive Design
+@media (max-width: 768px) {
+  body {
+    padding: 30px 15px;
+  }
+
+  .header {
+    margin-bottom: 30px;
+
+    h1 {
+      font-size: 2rem;
+    }
+  }
+
+  .add-form {
+    flex-direction: column;
+    gap: 10px;
+
+    &__input {
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    &__button {
+      padding: 14px 24px;
+      width: 100%;
+    }
+  }
+
+  .shopping-item {
+    padding: 16px 18px;
+
+    &__checkbox {
+      width: 20px;
+      height: 20px;
+      margin-right: 12px;
+    }
+
+    &__name {
+      font-size: 0.95rem;
+    }
+
+    &__delete {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  .trash-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.6rem;
+  }
+
+  .shopping-item {
+    padding: 14px 16px;
+
+    &__name {
+      font-size: 0.9rem;
+    }
+  }
+
+  .add-form {
+    &__input {
+      font-size: 0.9rem;
+    }
+
+    &__button {
+      font-size: 0.9rem;
+    }
+  }
+}
